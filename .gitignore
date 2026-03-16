@@ -1,0 +1,6 @@
+## R temp files
+*.RData
+*.Rhistory
+
+## results (will be regenerated each run)
+glmnet_results/
