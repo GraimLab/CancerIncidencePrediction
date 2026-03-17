@@ -2,7 +2,7 @@ import pandas as pd
 from ete3 import Tree
 
 fam_dict = {}
-with open("sp_genus_family_order.txt") as f:
+with open("../data/sp_genus_family_order.txt") as f:
     for line in f:
         parts = line.split()
         if len(parts) < 2:  # guard against empty lines
@@ -12,7 +12,7 @@ with open("sp_genus_family_order.txt") as f:
         fam_dict[genus] = family
 
 # Load tree
-with open("hg38.cactus241way.scientificNames.nh.txt") as f:
+with open("../data/hg38.cactus241way.scientificNames.nh.txt") as f:
     tree_str = f.read().strip()
     tree_str = ''.join(tree_str.split())
    # if tree_str.endswith(';);'):
@@ -21,7 +21,7 @@ with open("hg38.cactus241way.scientificNames.nh.txt") as f:
 tree = Tree(tree_str, format=1)
 
 # Load IR data
-ir_df = pd.read_csv("species-cancer-prevalence-data.csv")
+ir_df = pd.read_csv("../data/species-cancer-prevalence-data.csv")
 ir_species = set(ir_df["Species"])
 
 results = []
@@ -77,4 +77,4 @@ for leaf in tree.iter_leaves():
 # Save output
 output_df = pd.DataFrame(results)
 output_df = output_df.sort_values('Zoonomia_Species')
-pd.DataFrame(results).to_csv("Zoonomia_IR.csv", index=False)
+pd.DataFrame(results).to_csv("../data/Zoonomia_IR.csv", index=False)
