@@ -103,3 +103,48 @@ for (i in 1:length(species_names)) {
 
 dim(fread(paste0(base_path, species_names[1], "_full_tss_EH.txt")))
 dim(fread(paste0("../results/", species_names[1], "_reg_info.txt")))
+
+
+
+## Extracting subsets of the data files to be just the regions considered by the model
+for (i in 1:length(species_names)) {
+  species_file <- fread(paste0(base_path, species_names[i], "_full_tss_EH.txt"))
+  reg_info <- species_file[col_indices, ]
+  write.table(reg_info,
+              file = paste0("../results/reg_info/", species_names[i], "_reg_info.txt"),
+              sep = "\t", quote = FALSE, row.names = FALSE)
+}
+
+dim(fread(paste0(base_path, species_names[1], "_full_tss_EH.txt")))
+dim(fread(paste0("../results/", species_names[1], "_reg_info.txt")))
+
+
+
+## Extracting subsets of the data files to be just the regions considered by the model
+for (i in 1:length(species_names)) {
+  species_file <- fread(paste0(base_path, species_names[i], "_full_tss_EH.txt"))
+  reg_info <- species_file[col_indices, ]
+  write.table(reg_info,
+              file = paste0("../results/reg_info/", species_names[i], "_reg_info.txt"),
+              sep = "\t", quote = FALSE, row.names = FALSE)
+}
+
+dim(fread(paste0(base_path, species_names[1], "_full_tss_EH.txt")))
+dim(fread(paste0("../results/", species_names[1], "_reg_info.txt")))
+
+
+
+## Extracting subsets of the data files to be just the regions considered by the model
+for (i in 1:length(species_names)) {
+  species_file <- fread(paste0(base_path, species_names[i], "_full_tss_EH.txt"))
+  reg_info <- species_file[col_indices, ]
+  write.table(reg_info,
+              file = paste0("../results/reg_info/", species_names[i], "_reg_info.txt"),
+              sep = "\t", quote = FALSE, row.names = FALSE)
+}
+
+dim(fread(paste0(base_path, species_names[1], "_full_tss_EH.txt")))
+dim(fread(paste0("../results/", species_names[1], "_reg_info.txt")))
+
+
+
