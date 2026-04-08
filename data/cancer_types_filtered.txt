@@ -1,0 +1,34 @@
+bladder
+breast
+central nervous system
+colon
+colorectal
+endometrial
+gastric
+glioma
+head and neck
+hepatocellular
+intestine
+kidney
+leukaemia
+liver
+lung
+lymphoma
+melanoma
+mesothelioma
+oesophagus
+other tumour types
+ovarian
+paediatric
+pancreas
+prostate
+rare other tumour types
+renal
+sarcoma
+skin
+small intestine
+soft tissue sarcoma
+testicular
+thyroid
+urothelial
+uterine

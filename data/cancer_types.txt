@@ -1,0 +1,268 @@
+CMLskin basal cell
+hepatoblastoma
+leukaemia lymphoma and MDS associated with severe congenital neutropenia
+AL
+ALCL
+ALL
+AML
+AML (CML blast transformation)
+AML*
+APL
+APL (translocation)
+B-ALL
+B-CLL
+B-NHL
+BNHL
+Burkitt lymphoma
+CCRCC
+CLL
+CML
+CMML
+CNL
+CNS tumours
+CRC
+DFSP
+DIPG
+DLBCL
+Downs associated ALL
+Downs associated ALLETP ALL
+Ewing sarcoma
+GBM
+GIST
+HES
+HNSCC
+Hodgkin lymphoma
+Hodgkin lymphomaAML
+JMML
+MALT
+MDS
+MDS/MPN-U
+MM
+MPN
+NHL
+NHL,CLL
+NSCLC
+PMBL
+RCC
+SCC
+SCCOHT
+SCLC
+SM-AHD
+SMZL
+Spitzoid tumour
+T-ALL
+T-CLL
+TGCT
+WM
+Wilms tumour
+aCML
+acoustic neuroma
+acute megakaryocytic leukaemia
+adenoid cystic carcinoma
+adrenal aldosterone producing adenoma
+adrenocortical carcinoma
+adult T-cell leukaemia/lymphoma
+adult T-cell lymphoma-leukaemia
+alveolar rhabdomyosarcoma
+anaplastic thyroid
+anaplastic thyroid cancer
+aneurysmal bone cyst
+angiocentric glioma
+angiomatoid fibrous histiocytoma
+angiosarcoma
+basal cell carcinoma
+biliary tract
+biliary tract carcinoma
+bladder
+bladder cancer
+bladder carcinoma
+borderline ovarian
+breast
+breast cancer
+breast cancerepithelioid haemangioendothelioma
+breast carcinoma
+cancer_type
+central nervous system hemangioblastomas
+central nervous system tumours
+chemorefractory CLL
+cholangiocarcinoma
+chondrosarcoma
+clear cell ovarian carcinoma
+clear cell renal cell carcinoma
+clear cell sarcoma
+colon adenocarcinoma
+colon cancer
+colon cancerNSCLC
+colon carcinoma
+colorectal
+colorectal adenocarcinoma
+colorectal cancer
+colorectal carcinoma
+congenital fibrosarcoma
+cribriform adenocarcinoma of the minor salivary glands
+cutaneous melanoma
+cylindroma
+cylindromaaneurysmal bone cyst
+de novo AML
+desmoid
+desmoplastic small round cell tumour
+embryonal rhabdomyosarcoma
+enchondroma
+endometrial
+endometrial carcinoma
+endometrial stromal sarcoma
+endometrial stromal tumour
+endometrioid carcinoma
+endometrium
+epithelial ovarian cancer
+epithelioid haemangioendothelioma
+erythrocytosis
+extraskeletal myxoid chondrosarcoma
+eyelid sebaceous carcinoma
+fibromyxoid sarcoma
+fibrous dysplasia
+follicular lymphoma
+follicular thyroid
+gallbladder carcinoma
+ganglioglioma
+gastric
+gastric adenocarcinoma
+gastric cancer
+gastric cancerALL
+gastric carcinoma
+glioblastoma
+glioma
+head and neck
+head and neck SCC
+head-neck squamous cell
+hemangioblastoma
+hepatoblastoma
+hepatocellular
+hepatocellular carcinoma
+idiopathic hypereosinophilic syndrome
+inflammatory myofibroblastic tumour
+infrequent sarcomas
+intestinal T-cell lymphoma
+intracranial germ cell tumour
+kidney cancer
+large granular lymphocytic leukaemia
+large intestine
+large intestine carcinoma
+leiomyoma
+leiomyomaglioma
+lethal midline carcinoma of young people
+leukaemia
+lipoblastoma
+lipoma
+liposarcoma
+liver
+lobular breast
+luminal A breast
+lung
+lung SCC
+lung adenocarcinoma
+lung cancer
+lung carcinoma
+lymphoblastic leukaemia/biphasic
+lymphoma
+lymphomas
+malignant melanoma of soft parts
+malignant mesothelioma
+malignant rhabdoid
+mantle cell lymphoma
+marginal zone B-cell lymphomas
+marginal zone lymphoma
+mastocytosis
+medullary thyroid
+medulloblastoma
+melanocytic nevus
+melanoma
+meningioma
+mesenchymal chondrosarcoma
+microfollicular thyroid adenoma
+monoclonal B lymphocytosis
+mucosal melanoma
+multiple different leukaemia and lymphoma tumour types including ALL
+multiple myeloma
+multiple myelomaMDS
+multiple other tumour types
+myelodysplastic syndrome
+myoepithelioma
+myoepitheliomaAML
+myxofibrosarcoma
+myxoid chondrosarcoma
+neuroblastoma
+neurofibroma
+oesophageal squamous cell carcinoma
+oesophagus
+oesophagus cancer
+oligodendroglioma
+oral SCC
+oral squamous cell
+oral squamous cell carcinoma
+other CNS
+other tumour types
+ovarian
+ovarian cancer
+ovary
+paediatric AML
+paediatric glioblastoma
+pancreas
+pancreas acinar carcinoma
+pancreatic
+pancreatic acinar cell carcinoma
+pancreatic cancer
+pancreatic carcinoma
+pancreatic ductal adenocarcinoma
+pancreatic intraductal papillary mucinous neoplasm
+pancreatic neuroendocrine tumour
+papillary renal
+papillary thyroid
+paraganglioma
+parathyroid adenoma
+parathyroid tumours
+peripheral T-cell lymphoma
+peritoneal carcinomatosis
+pheochromocytoma
+pilocytic astrocytoma
+pituitary adenoma
+pleomorphic salivary gland adenoma
+polymorphous adenocarcinoma of the minor salivary glands
+pre B-ALL
+primary central nervous system lymphoma
+promyelocytic leukaemia
+prostae adenocarcinoma
+prostate
+prostate cancer
+rare other tumour types
+relapse ALL
+renal
+renal cell carcinoma (childhood epithelioid)
+retinoblastoma
+rhabdomyosarcoma
+sAML
+salivary adenoma
+salivary gland mucoepidermoid
+sarcoma
+secretory breast
+serous ovarian
+skin
+skin SCC
+skin basal cell
+small cell lung carcinoma
+small intestine
+small intestine neuroendocrine tumours
+soft tissue sarcoma
+soft tissue sarcomaendometrial carcinoma
+soft-tissue sarcoma
+splenic marginal zone lymphoma
+stomach carcinoma
+testicular germ cell tumours and other tumour types
+thyroid
+thyroid gland follicular carcinoma
+toxic thyroid adenoma
+urothelial cancer
+urothelial cell carcinoma
+uterine leiomyoma
+uterine serous carcinoma
+various benign mesenchymal tumours
