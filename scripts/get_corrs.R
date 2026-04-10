@@ -57,7 +57,11 @@ end_t <- Sys.time()
 print(end_t - start_t)
 
 # save results
-write.table(correlation.mat, file='data/Species_correlations_g.txt', row.names=F)
+write.table(correlation.mat, 
+            file='data/Species_correlations_g.tsv',
+            sep="\t",
+            row.names=F,
+            quote=F)
 
 
 ## extract top n species per cancer type
