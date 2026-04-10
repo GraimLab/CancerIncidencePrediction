@@ -15,8 +15,10 @@ cosmic_path <- function(species) {
 ## Load the human data from the cosmic path
 human_data <- fread(cosmic_path("Homo_sapiens"), header=T)
 species <- fread("data/sp_genus_family_order.txt", header=F)$V1
-# cancer_types <- fread("data/cancer_types.txt", sep="\n", header=F)$V1
+non_primates <- fread("data/sp_genus_family_order.txt", header=F)[V3 != "Primates", V1]
+# cancer_types_all <- fread("data/cancer_types.txt", sep="\n", header=F)$V1
 cancer_types <- fread("data/cancer_types_filtered.txt", sep="\n", header=F)$V1
+
 cancer_subset <- TRUE
 
 ## Create empty correlation data object
@@ -35,9 +37,9 @@ for (specie in unique(species)) {
   if (cancer_subset == FALSE) {
     cancer_types <- unique(species_data$cancer_type)
   }
-  
   for (cancer in cancer_types) {
-    gene_matches <- which(species_data$cancer == cancer) # identify indices where genes are involved in the cancer subtype
+    ## using str_detect to detect presence of cancer type in species cancer value
+    gene_matches <- which(str_detect(species_data$cancer, cancer)) # identify indices where genes are involved in the cancer subtype
     if (length(gene_matches) == 0) {
       next
     }
@@ -57,24 +59,28 @@ print(end_t - start_t)
 # save results
 write.table(correlation.mat, file='data/Species_correlations_g.txt', row.names=F)
 
-## Now reduce to the top n species per cancer type
 
-## Create empty correlation data object
-top_species <- data.frame(cancer_type=NA, species=NA, correlation=NA)
-n <- 5 # The number of species you want to grab
+## extract top n species per cancer type
+## if desired, add more species by increasing n
+n <- 5
+top_species <- data.frame(
+  cancer_type = character(), matrix(character(), ncol = n, dimnames = list(NULL, paste0("species", 1:n)))
+)
+for(cancer in cancer_types) {
+  species.df <- as.data.frame(correlation.mat) %>%
+    filter(species %in% non_primates & str_detect(cancer_type, cancer)) %>%
+    arrange(desc(correlation)) %>%
+    head(n) %>%
+    drop_na() %>% 
+    select(species)
 
-for(j in unique(dat$cancer_type)) {
-  sorted_data <- corrs_species[corrs_species$cancer_type==j,]
-  sorted_data <- sorted_data[with(sorted_data, order(-correlation)),]
-  for(k in 1:n) { top_species <- top_species %>% add_row(sorted_data[k,]) }
+  head(top_species)
+  top_species <- rbind(top_species,
+                       data.frame(
+                         cancer_type=cancer, t(species.df$species)
+                      ))
 }
-
-## Remove the first NA row, and any others
-top_species <- top_species %>% drop_na()
-
-## Save top results to file
-write.table(top_species, file='Top_species_correlations_g.txt')
-
-
+top_species <- top_species %>% column_to_rownames("cancer_type")
+View(t(top_species))
 
 
