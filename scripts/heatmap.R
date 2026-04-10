@@ -1,3 +1,5 @@
+## Code to generate heatmap based on correlation values of cancer per species
+
 ## load necessary libraries
 library(data.table)
 library(dplyr)
@@ -30,7 +32,7 @@ log.mat.non_primate <- log_transform(correlation.mat.non_primate)
 ## define function to generate heatmap based on data and conditions surrounding data
 generate_heat <- function(data, arePrimatesIncluded = T, isLogTransformed = F, clusterHeatmap = T) {
   main_title <- "Species-Cancer Type Correlations"
-  file_path  <- "figs/species_all-cancer_heatmap"
+  file_path  <- "figs/heatmap/species_all-cancer_heatmap"
   width <- 23
   
   ## conditionals to modify title and filepath so unique plots are generated (avoids overwriting previous plots)

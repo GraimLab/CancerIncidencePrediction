@@ -4,13 +4,7 @@
 library(tidyverse)
 library(data.table)
 
-setwd("/orange/james.cahill/ngilman/CancerIncidencePrediction/")
-
-# setwd("C:/Users/gi.padovani/OneDrive - University of Florida/MammalianCancer/corrected_clean_runs_tss_EH_cosmic/")
-# kiley code: 
-# species <- read.table('Species_list.txt')[,1] # One species per line. See example file
-
-## function to return species path to cosmic data
+## function to return species path to cosmic data on hipergator
 cosmic_path <- function(species) {
   cosmic_folder <- "/blue/james.cahill/gi.padovani/zoonomia_ARs/corrected_clean_runs_tss_EH_cosmic/"
   cosmic_suffix <- "_corrected_clean_tss_genes_EH_cosmic.txt"
@@ -21,8 +15,8 @@ cosmic_path <- function(species) {
 ## Load the human data from the cosmic path
 human_data <- fread(cosmic_path("Homo_sapiens"), header=T)
 species <- fread("data/sp_genus_family_order.txt", header=F)$V1
-# cancer_types <- fread("data/cancer_types_filtered.txt", sep="\n", header=F)$V1
-cancer_types <- fread("data/cancer_types.txt", sep="\n", header=F)$V1
+# cancer_types <- fread("data/cancer_types.txt", sep="\n", header=F)$V1
+cancer_types <- fread("data/cancer_types_filtered.txt", sep="\n", header=F)$V1
 cancer_subset <- TRUE
 
 ## Create empty correlation data object
