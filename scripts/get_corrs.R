@@ -21,6 +21,7 @@ cosmic_path <- function(species) {
 ## Load the human data from the cosmic path
 human_data <- fread(cosmic_path("Homo_sapiens"), header=T)
 species <- fread("data/sp_genus_family_order.txt", header=F)$V1
+# cancer_types <- fread("data/cancer_types_filtered.txt", sep="\n", header=F)$V1
 cancer_types <- fread("data/cancer_types.txt", sep="\n", header=F)$V1
 cancer_subset <- TRUE
 
@@ -60,7 +61,7 @@ end_t <- Sys.time()
 print(end_t - start_t)
 
 # save results
-write.table(correlation.mat, file='Species_correlations_g.txt')
+write.table(correlation.mat, file='data/Species_correlations_g.txt', row.names=F)
 
 ## Now reduce to the top n species per cancer type
 
