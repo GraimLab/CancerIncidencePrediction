@@ -39,8 +39,9 @@ for (specie in unique(species)) {
   }
   for (cancer in cancer_types) {
     ## using str_detect to detect presence of cancer type in species cancer value
-    gene_matches <- which(str_detect(species_data$cancer, cancer)) # identify indices where genes are involved in the cancer subtype
+    gene_matches <- which(str_detect(species_data$cancer_type, cancer)) # identify indices where genes are involved in the cancer subtype
     if (length(gene_matches) == 0) {
+      print(paste0("0 matches in ", specie))
       next
     }
     subtype_correlation_value <- cor(human_data[gene_matches,"lnlratio"], species_data[gene_matches,"lnlratio"], method='spearman')
@@ -48,11 +49,15 @@ for (specie in unique(species)) {
     correlation.vec[[index]] <- subtype_result
     index <- index + 1
   }
+  
   end_t <- Sys.time()
   print(end_t - start_t)
 }
 
 correlation.mat <- do.call(rbind, correlation.vec)
+colnames(correlation.mat) <- c("Species", "Cancer_type", "Correlation")
+head(correlation.mat)
+
 end_t <- Sys.time()
 print(end_t - start_t)
 
@@ -64,27 +69,28 @@ write.table(correlation.mat,
             quote=F)
 
 
-## extract top n species per cancer type
+## TODO: extract top n species per cancer type
 ## if desired, add more species by increasing n
-n <- 5
-top_species <- data.frame(
-  cancer_type = character(), matrix(character(), ncol = n, dimnames = list(NULL, paste0("species", 1:n)))
-)
-for(cancer in cancer_types) {
-  species.df <- as.data.frame(correlation.mat) %>%
-    filter(species %in% non_primates & str_detect(cancer_type, cancer)) %>%
-    arrange(desc(correlation)) %>%
-    head(n) %>%
-    drop_na() %>% 
-    select(species)
-
-  head(top_species)
-  top_species <- rbind(top_species,
-                       data.frame(
-                         cancer_type=cancer, t(species.df$species)
-                      ))
-}
-top_species <- top_species %>% column_to_rownames("cancer_type")
-View(t(top_species))
+# n <- 5
+# top_species <- data.frame(
+#   cancer_type = character(), matrix(character(), ncol = n, dimnames = list(NULL, NULL))
+# )
+# 
+# for(cancer in cancer_types) {
+#   species.df <- as.data.frame(correlation.mat) %>%
+#     filter(Species %in% non_primates, Cancer_type == cancer) %>%
+#     arrange(desc(Correlation)) %>%
+#     head(n) %>%
+#     drop_na() %>% 
+#     select(Species)
+#   
+#   head(species.df)
+#   top_species <- rbind(top_species,
+#                        data.frame(
+#                          cancer_type=cancer, t(species.df)
+#                       ))
+# }
+# top_species <- top_species %>% column_to_rownames("cancer_type")
+# View(top_species)
 
 
