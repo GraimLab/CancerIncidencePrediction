@@ -5,3 +5,7 @@
 ## results (will be regenerated each run)
 glmnet_results/
 results/
+
+## jupyter notebook checkpoints
+.ipynb_checkpoints/
+
