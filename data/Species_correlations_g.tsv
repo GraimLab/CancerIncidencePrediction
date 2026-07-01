@@ -1,4 +1,4 @@
-species	cancer_type	correlation
+Species	Cancer_type	Correlation
 Acinonyx_jubatus	all	0.219131335126286
 Acinonyx_jubatus	bladder	0.238545405731531
 Acinonyx_jubatus	breast	0.181440034654599

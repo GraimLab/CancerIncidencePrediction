@@ -40,7 +40,7 @@ for (specie in unique(species)) {
   end_t <- Sys.time()
   print(end_t - start_t)
 }
-general_cols <- c("chr", "start", "end", "up_distance", "down_distance", "upstream_gene", "downstream_gene", "cosmic_gene")
+general_cols <- c("chr", "start", "end", "up_distance", "down_distance", "upstream_gene", "downstream_gene")
 lnlratio.d <- paste0("lnlratio_", species[species < "D"])
 lnlratio.m <- paste0("lnlratio_", species[species >= "D" & species < "M"])
 lnlratio.p <- paste0("lnlratio_", species[species >= "M" & species < "P"])
@@ -62,6 +62,51 @@ cols.m <- union(base_cols, setdiff(lnlratio.m, "lnlratio_Homo_sapiens"))
 cols.p <- union(base_cols, lnlratio.p)
 cols.z <- union(base_cols, lnlratio.z)
 
+CANCER_TYPES <- c(
+  "all", "bladder", "breast", "central nervous system", "colon",
+  "colorectal", "endometrial", "gastric", "glioma", "head and neck",
+  "hepatocellular", "intestine", "kidney", "leukaemia", "liver",
+  "lung", "lymphoma", "melanoma", "mesothelioma", "oesophagus",
+  "other tumour types", "ovarian", "paediatric", "pancreas",
+  "prostate", "rare other tumour types", "renal", "sarcoma", "skin",
+  "small intestine", "soft tissue sarcoma", "testicular", "thyroid",
+  "urothelial", "uterine"
+)
+
+# Example dataframe
+# df$cancer_names contains comma-separated cancer names
+# e.g. "lung, breast, nonsense"
+
+clean_cancer_names <- function(x) {
+  parts <- trimws(unlist(strsplit(x, ",")))
+  
+  # Keep only valid cancer types
+  matched <- parts[parts %in% CANCER_TYPES]
+  
+  # If none matched, return "all"
+  if (length(matched) == 0) {
+    return("all")
+  }
+  
+  # Remove duplicates and recombine
+  paste(unique(matched), collapse = ", ")
+}
+
+# Apply to column
+aggregated_data$cancer_type <- sapply(aggregated_data$cancer_type, clean_cancer_names)
+
+aggregated_data$cancer_type <- sapply(aggregated_data$cancer_type, function(x) {
+  parts <- trimws(unlist(strsplit(as.character(x), ",")))
+  
+  # Remove empty strings
+  parts <- parts[parts != ""]
+  
+  # Add "all" if not already present
+  parts <- unique(c("all", parts))
+  
+  paste(parts, collapse = ", ")
+})
+
 # save results
 fwrite(aggregated_data,
             file='data/phyloP.tsv.gz',
@@ -70,22 +115,22 @@ fwrite(aggregated_data,
             quote=F)
 
 fwrite(aggregated_data[, ..cols.d], 
-            file='data/phlyoP_a-c.tsv.gz',
+            file='data/phyloP_a-c.tsv.gz',
             sep="\t",
             row.names=F,
             quote=F)
 fwrite(aggregated_data[, ..cols.m], 
-            file='data/phlyoP_d-l.tsv.gz',
+            file='data/phyloP_d-l.tsv.gz',
             sep="\t",
             row.names=F,
             quote=F)
 fwrite(aggregated_data[, ..cols.p], 
-            file='data/phlyoP_m-o.tsv.gz',
+            file='data/phyloP_m-o.tsv.gz',
             sep="\t",
             row.names=F,
             quote=F)
 fwrite(aggregated_data[, ..cols.z], 
-            file='data/phlyoP_p-z.tsv.gz',
+            file='data/phyloP_p-z.tsv.gz',
             sep="\t",
             row.names=F,
             quote=F)

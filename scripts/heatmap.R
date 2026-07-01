@@ -11,12 +11,12 @@ all_species <- fread("data/sp_genus_family_order.txt", header=F)$V1
 non_primates_species <- fread("data/sp_genus_family_order.txt", header=F)[V3 != "Primates"]$V1
 
 ## read table of correlations and pivot to a wider matrix (cancer type x species type)
-correlation.species <- fread("data/Species_correlations_g.txt")
+correlation.species <- fread("data/Species_correlations_g.tsv")
 correlation.mat.all <- correlation.species %>% 
   pivot_wider(
-   names_from = species, values_from = correlation
+   names_from = Species, values_from = Correlation
   ) %>%
-  column_to_rownames("cancer_type")
+  column_to_rownames("Cancer_type")
 
 correlation.mat.non_primate <- correlation.mat.all %>% 
   select(all_of(non_primates_species))
@@ -32,7 +32,7 @@ log.mat.non_primate <- log_transform(correlation.mat.non_primate)
 ## define function to generate heatmap based on data and conditions surrounding data
 generate_heat <- function(data, arePrimatesIncluded = T, isLogTransformed = F, clusterHeatmap = T) {
   main_title <- "Species-Cancer Type Correlations"
-  file_path  <- "figs/heatmap/species_all-cancer_heatmap"
+  file_path  <- "figs/heatmap/species_all-cancer_heatmap_full-color-scale"
   width <- 23
   
   ## conditionals to modify title and filepath so unique plots are generated (avoids overwriting previous plots)
@@ -52,8 +52,8 @@ generate_heat <- function(data, arePrimatesIncluded = T, isLogTransformed = F, c
   minv <- min(data, na.rm = TRUE)
   maxv <- max(data, na.rm = TRUE)
   breaks <- c(
-    seq(minv, 0, length.out = 128),
-    seq(0, maxv, length.out = 128)[-1]
+    seq(-1, 0, length.out = 128),
+    seq(0, 1, length.out = 128)[-1]
   )
   cols <- c(
     colorRampPalette(c("navy", "white"))(127),
@@ -81,8 +81,9 @@ generate_heat <- function(data, arePrimatesIncluded = T, isLogTransformed = F, c
 }
 
 ## generate heatmaps with combinations of primateExclusion and logTransformation
-generate_heat(data=correlation.mat.all)
-generate_heat(data=correlation.mat.non_primate, arePrimatesIncluded=F)
-generate_heat(data=log.mat.all, isLogTransformed=T)
-generate_heat(data=log.mat.non_primate, arePrimatesIncluded=F, isLogTransformed=T)
+# generate_heat(data=correlation.mat.all)
+# generate_heat(data=correlation.mat.non_primate, arePrimatesIncluded=F)
+# generate_heat(data=log.mat.all, isLogTransformed=T)
+# generate_heat(data=log.mat.non_primate, arePrimatesIncluded=F, isLogTransformed=T)
 
+generate_heat(data=correlation.mat.non_primate, arePrimatesIncluded=F)
